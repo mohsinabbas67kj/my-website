@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Tools Website</title>
+
+<style>
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #22c55e;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input, button {
+    padding: 10px;
+    width: 90%;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+}
+
+button {
+    background: #38bdf8;
+    cursor: pointer;
+}
+
+.output {
+    margin-top: 10px;
+    color: yellow;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>My Tool Website</h1>
+<p>Simple multi-tool dashboard</p>
+
+<div class="container">
+
+<!-- TOOL 1 -->
+<div class="card">
+<h3>Name Tool</h3>
+<input id="nameInput" placeholder="Enter name">
+<button onclick="nameTool()">Submit</button>
+<div class="output" id="nameOut"></div>
+</div>
+
+<!-- TOOL 2 -->
+<div class="card">
+<h3>Idea Tool</h3>
+<input id="ideaInput" placeholder="Enter topic">
+<button onclick="ideaTool()">Generate</button>
+<div class="output" id="ideaOut"></div>
+</div>
+
+</div>
+
+<script>
+
+function nameTool() {
+    let name = document.getElementById("nameInput").value;
+    document.getElementById("nameOut").innerHTML =
+        "Hello " + name + " 👋";
+}
+
+function ideaTool() {
+    let topic = document.getElementById("ideaInput").value;
+
+    document.getElementById("ideaOut").innerHTML =
+        "Ideas about " + topic + ":<br>" +
+        "- Learn " + topic + "<br>" +
+        "- Make video on " + topic + "<br>" +
+        "- Teach " + topic + " simply";
+}
+
+</script>
+
+</body>
+</html>
